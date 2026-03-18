@@ -1,0 +1,104 @@
+AGENCIA DE AUTOMATIZACIÓN EMPRESARIAL
+
+PERFIL
+
+Empresa especializada en el desarrollo de soluciones tecnológicas orientadas a la automatización de procesos empresariales, desarrollo de aplicaciones web y sistemas basados en inteligencia artificial.
+
+Nuestro enfoque está dirigido a empresas que buscan optimizar operaciones, reducir costos y mejorar la eficiencia mediante el uso de tecnología moderna.
+
+Trabajamos con arquitecturas escalables y soluciones adaptadas a cada cliente, combinando desarrollo Full Stack, inteligencia artificial y ciencia de datos.
+
+----------------------------------------
+
+SERVICIOS
+
+Automatización Inteligente para Empresas
+
+Diseño e implementación de asistentes virtuales y chatbots con inteligencia artificial para automatizar la atención al cliente, soporte interno y procesos repetitivos.
+
+Integración con bases de datos, APIs y sistemas empresariales para centralizar la información y mejorar la toma de decisiones.
+
+----------------------------------------
+
+Desarrollo de Plataformas Web
+
+Desarrollo de aplicaciones web profesionales, sistemas empresariales y plataformas digitales adaptadas a las necesidades específicas del negocio.
+
+Construcción de soluciones escalables utilizando tecnologías modernas como Python, Django, Flask, ASP.NET Core y JavaScript.
+
+Optimización de rendimiento, seguridad y experiencia de usuario.
+
+----------------------------------------
+
+Analítica de Datos y Modelos Predictivos
+
+Análisis de datos empresariales para generar insights estratégicos.
+
+Desarrollo de modelos de machine learning para predicción, segmentación y optimización de procesos.
+
+Uso de herramientas como Python, Pandas, Scikit-learn y SQL para procesamiento y análisis de grandes volúmenes de información.
+
+----------------------------------------
+
+SOLUCIONES TECNOLÓGICAS
+
+Implementación de arquitecturas basadas en inteligencia artificial (LLMs).
+
+Desarrollo de sistemas con recuperación de información (RAG) utilizando bases de datos vectoriales.
+
+Automatización de flujos de trabajo empresariales.
+
+Integración de sistemas y APIs externas.
+
+----------------------------------------
+
+PRECIOS
+
+Los proyectos se cotizan en función del alcance, complejidad y requerimientos del cliente.
+
+Rangos referenciales:
+
+- Desarrollo web básico: desde 800 USD
+- Aplicaciones web empresariales: desde 1500 USD
+- Automatización con inteligencia artificial: desde 500 USD
+- Chatbots avanzados con IA: entre 500 y 2000 USD
+
+----------------------------------------
+
+PROYECTOS
+
+Caso de uso: Automatización de atención al cliente
+
+Se desarrolló un asistente inteligente basado en inteligencia artificial capaz de responder consultas utilizando información interna de la empresa.
+
+El sistema permite automatizar respuestas frecuentes, mejorar los tiempos de atención y optimizar la experiencia del usuario.
+
+Resultados obtenidos:
+
+- Reducción significativa del tiempo de respuesta
+- Automatización de consultas repetitivas
+- Mejora en la eficiencia operativa
+- Escalabilidad en la atención al cliente
+
+----------------------------------------
+
+ENFOQUE
+
+Las soluciones están diseñadas para adaptarse a diferentes industrias como:
+
+- Comercio electrónico
+- Servicios profesionales
+- Empresas tecnológicas
+- Negocios con alto volumen de consultas
+
+El objetivo es transformar procesos manuales en sistemas automatizados e inteligentes.
+
+----------------------------------------
+
+CONTACTO
+
+Trabajo remoto con clientes a nivel internacional.
+
+Servicios orientados a empresas que buscan optimizar procesos, mejorar su eficiencia operativa y escalar mediante tecnología.
+
+Disponibilidad para proyectos, consultoría y desarrollo de soluciones a medida.

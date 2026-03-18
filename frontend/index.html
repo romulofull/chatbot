@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>AI Business Assistant</title>
+
+<style>
+body{
+    font-family: "Inter", "Segoe UI", Arial;
+    background: linear-gradient(135deg,#0f172a,#020617);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    margin:0;
+}
+
+/* CONTENEDOR */
+.chat-container{
+    width:100%;
+    max-width:1000px;
+    height:90vh;
+    background:#0b1220;
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    box-shadow:0 25px 60px rgba(0,0,0,0.6);
+}
+
+/* HEADER */
+.header{
+    padding:20px;
+    text-align:left;
+    background:#020617;
+    border-bottom:1px solid #1e293b;
+}
+
+.header h1{
+    margin:0;
+    font-size:46px;
+    color:white;
+}
+
+.header p{
+    margin:5px 0 0;
+    font-size:20px;
+    color:#94a3b8;
+}
+
+/* CHAT */
+.chat-box{
+    flex:1;
+    padding:20px;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+/* MENSAJES */
+.message{
+    max-width:75%;
+    padding:14px 18px;
+    border-radius:18px;
+    font-size:18px;
+    line-height:1.5;
+    animation:fadeIn 0.2s ease;
+    
+}
+
+.user{
+    align-self:flex-end;
+     background:#4ade80;
+    color:#022c22;
+}
+
+.bot{
+    align-self:flex-start;
+    background:#1e293b;
+    color:#f1f5f9;
+}
+
+/* INPUT */
+.input-area{
+    display:flex;
+    padding:15px;
+    gap:10px;
+    border-top:1px solid #1e293b;
+    background:#020617;
+}
+
+input{
+    flex:1;
+    padding:14px;
+    border-radius:25px;
+    border:1px solid #334155;
+    background:#0f172a;
+    color:white;
+    font-size:16px;
+}
+
+button{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    border:none;
+    background:#22c55e;
+    cursor:pointer;
+    font-size:18px;
+}
+
+button:hover{
+    background:#16a34a;
+}
+
+/* ANIMACIÓN */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(5px)}
+    to{opacity:1; transform:translateY(0)}
+}
+
+.typing{
+    font-size:13px;
+    color:#94a3b8;
+    font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<div class="chat-container">
+
+<div class="header">
+    <h1>Asistente BOT</h1>
+    <p>Automatización empresarial con IA • RAG • LLMs</p>
+</div>
+
+<div class="chat-box" id="chat"></div>
+
+<div class="input-area">
+<input id="pregunta" placeholder="Pregunta sobre servicios, precios o soluciones..." onkeypress="enter(event)">
+<button onclick="enviar()">➤</button>
+</div>
+
+</div>
+
+<script>
+
+const chat = document.getElementById("chat")
+let loading = false
+
+// MENSAJE INICIAL (clave para reclutadores)
+addMessage("Hola, soy un asistente basado en IA especializado en automatización empresarial. Puedes preguntarme sobre servicios, precios o soluciones.", "bot")
+
+function addMessage(text, type){
+    const msg = document.createElement("div")
+    msg.className = "message " + type
+    msg.textContent = text
+    chat.appendChild(msg)
+    chat.scrollTop = chat.scrollHeight
+    return msg
+}
+
+async function typeText(element, text){
+    element.textContent = ""
+    for(let i=0; i<text.length; i++){
+        element.textContent += text[i]
+        await new Promise(r => setTimeout(r, 12))
+    }
+}
+
+function typingIndicator(){
+    const t = document.createElement("div")
+    t.className = "typing"
+    t.id = "typing"
+    t.textContent = "El asistente está escribiendo..."
+    chat.appendChild(t)
+}
+
+function removeTyping(){
+    const t = document.getElementById("typing")
+    if(t) t.remove()
+}
+
+async function enviar(){
+
+    if(loading) return
+
+    const input = document.getElementById("pregunta")
+    const pregunta = input.value.trim()
+
+    if(!pregunta) return
+
+    loading = true
+
+    addMessage(pregunta, "user")
+    input.value = ""
+
+    typingIndicator()
+
+    try{
+        const res = await fetch("http://localhost:8000/chat",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({texto: pregunta})
+        })
+
+        const data = await res.json()
+
+        await new Promise(r => setTimeout(r, 500))
+
+        removeTyping()
+
+        const botMsg = addMessage("", "bot")
+        await typeText(botMsg, data.respuesta)
+
+    }catch(e){
+        removeTyping()
+        addMessage("Error conectando con el servidor", "bot")
+    }
+
+    loading = false
+}
+
+function enter(e){
+    if(e.key === "Enter"){
+        e.preventDefault()
+        enviar()
+    }
+}
+
+</script>
+
+</body>
+</html>
